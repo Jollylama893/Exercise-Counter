@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise Counter Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="top-section">
+        <div class="home-pill">🏠 Home</div>
+        <h1>🏋️ Exercise Counter Game</h1>
+
+        <div class="settings-bar" aria-label="Settings bar">
+          <div class="settings-label">⚙️ Settings</div>
+          <button id="music-toggle-btn" class="settings-btn" type="button" aria-pressed="false">
+            🎵 Soft music: Off
+          </button>
+          <div class="theme-picker" aria-label="Theme selector">
+            <button class="theme-btn active" data-theme="default" type="button">Default</button>
+            <button class="theme-btn" data-theme="sunset" type="button">Sunset</button>
+            <button class="theme-btn" data-theme="midnight" type="button">Midnight</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <span>Total Points</span>
+            <strong id="score-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Challenges Completed</span>
+            <strong id="challenge-count">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Current Streak</span>
+            <strong id="streak-display">0 🔥</strong>
+          </div>
+          <div class="stat-card">
+            <span>Current Level</span>
+            <strong id="level-value">1</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <section class="panel choose-game-panel">
+          <div class="section-header">🎮 Choose Game</div>
+          <div class="mode-options">
+            <button class="mode-btn active" type="button" data-mode="freestyle" aria-pressed="true">
+              <span class="icon">🧘</span>
+              <span>
+                <strong>Freestyle</strong>
+                <small>Free counting</small>
+              </span>
+            </button>
+            <button class="mode-btn" type="button" data-mode="challenge" aria-pressed="false">
+              <span class="icon">⭐</span>
+              <span>
+                <strong>Challenge Mode</strong>
+                <small>Complete goals</small>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="layout-row">
+          <div class="panel exercise-panel">
+            <div class="section-header">🏋️ Choose Exercise</div>
+            <label for="exercise-select" class="sr-only">Choose an exercise</label>
+            <select id="exercise-select">
+              <option value="squat">Squat</option>
+              <option value="pushup">Push-ups</option>
+              <option value="plank">Plank</option>
+              <option value="highknees">High Knees</option>
+              <option value="lunge">Lunge</option>
+              <option value="situp">Sit-ups</option>
+              <option value="toetouch">Toe Touch</option>
+            </select>
+            <div class="exercise-info">
+              <h3 id="exercise-name">Squat</h3>
+              <p id="exercise-description">Sit down and stand tall with control.</p>
+            </div>
+            <div class="workout-mode-selector">
+              <p class="selector-label">Workout Type</p>
+              <div class="mode-toggle">
+                <button class="mode-toggle-btn active" data-workout-mode="reps" type="button">💪 Reps</button>
+                <button class="mode-toggle-btn" data-workout-mode="time" type="button">⏱️ Time</button>
+              </div>
+            </div>
+
+            <div class="exercise-meta">
+              <div>
+                <span>Goal</span>
+                <strong id="goal-value">10 reps</strong>
+              </div>
+              <div>
+                <span>Time</span>
+                <strong id="time-value">30s</strong>
+              </div>
+            </div>
+
+            <div class="timer-options" id="timer-options" style="display: none;">
+              <p class="selector-label">Timer Duration</p>
+              <div class="timer-button-grid">
+                <button class="timer-btn" data-timer="30" type="button">30s</button>
+                <button class="timer-btn" data-timer="60" type="button">1m</button>
+                <button class="timer-btn" data-timer="180" type="button">3m</button>
+                <button class="timer-btn custom-timer-btn" type="button">⚙️ Custom</button>
+              </div>
+              <input id="custom-timer-input" type="number" placeholder="Seconds" min="1" max="600" style="display: none; margin-top: 8px; padding: 8px; width: 100%; border: 2px solid var(--primary); border-radius: 8px;" />
+            </div>
+          </div>
+
+          <div class="panel camera-panel">
+            <div class="section-header">📷 AI Camera + Rep Counter</div>
+            <div class="camera-frame">
+              <video id="webcam" autoplay playsinline muted></video>
+              <canvas id="overlay"></canvas>
+              <div class="camera-badge">Live AI</div>
+            </div>
+
+            <div class="bottom-grid">
+              <div class="feedback-box">
+                <p class="feedback-label">Coach feedback</p>
+                <strong id="feedback">Stand in frame and press Start Game.</strong>
+              </div>
+
+              <div class="scoreboard-box">
+                <div class="score-row">
+                  <span>State</span>
+                  <strong id="rep-state">Down</strong>
+                </div>
+                <div class="score-row">
+                  <span>Reps</span>
+                  <strong id="reps-value">0</strong>
+                </div>
+                <div class="score-row">
+                  <span>Combo</span>
+                  <strong id="combo-value">x1</strong>
+                </div>
+                <div class="score-row timer-row">
+                  <span>Timer</span>
+                  <strong id="timer-value">30s</strong>
+                </div>
+              </div>
+
+              <div class="status-box">
+                <p class="feedback-label">AI status</p>
+                <div id="status-text">Waiting for your motion.</div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button id="start-btn" class="primary-btn" type="button">Start Game</button>
+              <button id="reset-btn" class="secondary-btn" type="button">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="layout-row lower-row">
+          <div class="panel feedback-panel">
+            <div class="section-header">⭐ Points + Form Feedback</div>
+            <div class="mini-stat-grid">
+              <div class="mini-stat">
+                <span>Total Points</span>
+                <strong id="score-value-secondary">0</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Level</span>
+                <strong id="level-value-secondary">1</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Completed</span>
+                <strong id="challenge-count-secondary">0</strong>
+              </div>
+            </div>
+            <div class="feedback-cta">
+              <p class="feedback-label">Coach feedback</p>
+              <strong id="feedback-secondary">Stand in frame and press Start Game.</strong>
+            </div>
+
+            <div class="progress-summary">
+              <div class="progress-header">
+                <h3>Your Progress</h3>
+              </div>
+              <div class="progress-row">
+                <span>Total workouts:</span>
+                <strong id="total-workouts-value">0</strong>
+              </div>
+              <div class="progress-row">
+                <span>Total reps:</span>
+                <strong id="total-reps-value">0</strong>
+              </div>
+              <div class="progress-row">
+                <span>Best score:</span>
+                <strong id="best-score-value">0</strong>
+              </div>
+              <div class="progress-row">
+                <span>Favorite exercise:</span>
+                <strong id="favorite-exercise-value">None yet</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel challenge-panel">
+            <div class="section-header">🏆 Results + New Challenge</div>
+
+            <div class="quest-box">
+              <div class="quest-header">
+                <h3>🎯 TODAY'S QUEST</h3>
+                <span id="quest-status">In Progress</span>
+              </div>
+              <ul id="quest-list" class="quest-list"></ul>
+              <p id="quest-reward" class="quest-reward">Reward: ⭐ 350 points</p>
+              <div id="quest-complete-banner" class="quest-complete-banner" hidden>
+                🎉 QUEST COMPLETE!<br />
+                🏆 Achievement Unlocked: Fitness Warrior
+              </div>
+            </div>
+
+            <div class="challenge-list" aria-label="Available challenge options">
+              <button class="challenge-option active" type="button" data-exercise="squat">
+                <span>Squat Sprint</span>
+                <strong>12 reps</strong>
+                <small>+100 pts</small>
+              </button>
+              <button class="challenge-option" type="button" data-exercise="pushup">
+                <span>Push-up Power</span>
+                <strong>8 reps</strong>
+                <small>+110 pts</small>
+              </button>
+              <button class="challenge-option" type="button" data-exercise="plank">
+                <span>Plank Hold</span>
+                <strong>8 reps</strong>
+                <small>+90 pts</small>
+              </button>
+              <button class="challenge-option" type="button" data-exercise="highknees">
+                <span>High Knee Rush</span>
+                <strong>12 reps</strong>
+                <small>+95 pts</small>
+              </button>
+              <button class="challenge-option" type="button" data-exercise="lunge">
+                <span>Lunge Ladder</span>
+                <strong>10 reps</strong>
+                <small>+100 pts</small>
+              </button>
+              <button class="challenge-option" type="button" data-exercise="situp">
+                <span>Sit-up Burn</span>
+                <strong>10 reps</strong>
+                <small>+100 pts</small>
+              </button>
+              <button class="challenge-option" type="button" data-exercise="toetouch">
+                <span>Toe Touch Flow</span>
+                <strong>12 reps</strong>
+                <small>+95 pts</small>
+              </button>
+            </div>
+
+            <div class="challenge-box">
+              <div class="challenge-header">
+                <h3 id="exercise-name-inline">Squat Challenge</h3>
+                <span id="challenge-status">Ready</span>
+              </div>
+              <div class="progress-track">
+                <div id="challenge-progress" class="progress-fill"></div>
+              </div>
+              <p id="challenge-text">Complete the workout goal to win bonus points.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="Exercisecounter.js"></script>
+  </body>
+</html>

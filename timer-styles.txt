@@ -1,0 +1,70 @@
+.workout-mode-selector {
+  margin: 16px 0;
+}
+
+.selector-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.mode-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.mode-toggle-btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(123, 146, 241, 0.08);
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.mode-toggle-btn:hover {
+  background: rgba(123, 146, 241, 0.15);
+}
+
+.mode-toggle-btn.active {
+  background: var(--primary-blue);
+  color: white;
+  border-color: var(--primary-blue);
+}
+
+.timer-options {
+  margin: 12px 0;
+}
+
+.timer-button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.timer-btn {
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: rgba(123, 146, 241, 0.08);
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.timer-btn:hover {
+  background: rgba(123, 146, 241, 0.15);
+}
+
+.timer-btn.active {
+  background: var(--success);
+  color: white;
+  border-color: var(--success);
+}
